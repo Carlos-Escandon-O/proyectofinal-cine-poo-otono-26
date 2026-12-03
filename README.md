@@ -287,11 +287,3 @@ TMDB en código o SQL, CSS profesional con tokens, estados y accesibilidad,
 ventana de detalle unificada y elegante, mapa de asientos con estados visuales
 claros, conexión externa a BD sin Docker, compilación exitosa sin errores Java,
 e importación idempotente verificada.
-
-### Estado actual del repositorio
-
-Los datos anteriores son historial. En el estado actual, `README.md` y `docs/`
-existen, `src/test` está vacío, `config.properties` no se versiona,
-`docker/mysql.cnf` existe, no hay `docker-compose.yml`, no hay `LICENSE`, no
-hay rastros de TMDB en código o SQL, y `cinemex.css` tiene 524 líneas. Este
-historial conserva nombres anteriores que fueron eliminados.
