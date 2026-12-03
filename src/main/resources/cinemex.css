@@ -1,0 +1,524 @@
+/* ============================================================
+   Cinemex - sistema visual de escritorio
+   Blanco, rojo corporativo y tipografia condensada.
+   Todas las pantallas comparten estos tokens y medidas.
+   ============================================================ */
+.root {
+    /* Paleta */
+    -c-blanco: #ffffff;
+    -c-rojo: #fe142f;
+    -c-boton: #d0033d;
+    -c-boton-hover: #9e022e;
+    -c-oscuro: #171717;
+    -c-gris: #3d3d3d;
+    -c-texto: #212529;
+    -c-secundario: #6c757d;
+    -c-claro: #f7f8fa;
+    -c-borde: #e4e7eb;
+    -c-borde-fuerte: #cfd4da;
+    -c-foco: #2d7ff9;
+    -c-libre: #90cea1;
+    -c-libre-hover: #74bd8a;
+    -c-libre-texto: #0d253f;
+    -c-reservado: #01b4e4;
+    -c-reservado-hover: #0197c0;
+    -c-ocupado: #a7adb3;
+
+    -fx-font-family: "Maison Neue", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: -c-blanco;
+    -fx-focus-color: -c-boton;
+    -fx-faint-focus-color: rgba(208, 3, 61, 0.12);
+}
+
+.label { -fx-text-fill: -c-texto; }
+
+/* Titulos condensados: una sola definicion de tipografia. */
+.logo-cinemex, .titulo-seccion, .hero-titulo, .tarjeta-titulo,
+.detalle-titulo, .detalle-seccion {
+    -fx-font-family: "VVDS Fifties Cond Med", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+    -fx-font-weight: 900;
+}
+
+/* ---------- Botones ---------- */
+.button {
+    -fx-background-color: -c-blanco;
+    -fx-background-radius: 4;
+    -fx-border-color: -c-borde-fuerte;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-text-fill: -c-texto;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 9 16 9 16;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: -c-claro;
+    -fx-border-color: -c-boton;
+    -fx-translate-y: -1;
+}
+.button:pressed { -fx-background-color: #e9ecef; -fx-translate-y: 0; }
+.button:disabled { -fx-opacity: 0.42; -fx-cursor: default; -fx-translate-y: 0; }
+.button:focused { -fx-border-color: -c-foco; -fx-border-width: 2; }
+
+.button.primary {
+    -fx-background-color: -c-boton;
+    -fx-border-color: -c-boton;
+    -fx-text-fill: -c-blanco;
+    -fx-effect: dropshadow(gaussian, rgba(208, 3, 61, 0.18), 10, 0.1, 0, 3);
+}
+.button.primary:hover {
+    -fx-background-color: -c-boton-hover;
+    -fx-border-color: -c-boton-hover;
+    -fx-effect: dropshadow(gaussian, rgba(158, 2, 46, 0.28), 14, 0.15, 0, 5);
+}
+.button.secondary {
+    -fx-background-color: transparent;
+    -fx-border-color: -c-boton;
+    -fx-text-fill: -c-boton;
+}
+.button.secondary:hover { -fx-background-color: #fff5f7; }
+
+/* Botones del hero (no confundir con el panel .hero-panel). */
+.button.hero-boton {
+    -fx-font-size: 13px;
+    -fx-padding: 12 26 12 26;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+}
+.button.hero-secundario {
+    -fx-background-color: transparent;
+    -fx-border-color: -c-blanco;
+    -fx-text-fill: -c-blanco;
+}
+.button.hero-secundario:hover { -fx-background-color: rgba(255,255,255,0.14); }
+.button.hero-secundario:focused { -fx-border-color: -c-foco; }
+
+/* ---------- Campos ---------- */
+.text-field, .password-field, .combo-box, .combo-box-base, .date-picker {
+    -fx-background-color: -c-blanco;
+    -fx-background-radius: 4;
+    -fx-border-color: -c-borde-fuerte;
+    -fx-border-radius: 4;
+    -fx-border-width: 1;
+    -fx-padding: 8 11 8 11;
+    -fx-font-size: 13px;
+}
+.text-field:focused, .password-field:focused,
+.combo-box:focused, .combo-box-base:focused, .date-picker:focused {
+    -fx-border-color: -c-boton;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(208, 3, 61, 0.10), 8, 0, 0, 1);
+}
+.text-input {
+    -fx-highlight-fill: -c-boton;
+    -fx-highlight-text-fill: -c-blanco;
+}
+.text-area {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde-fuerte;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-font-size: 13px;
+}
+.text-area .content { -fx-background-color: -c-blanco; }
+.text-area:focused { -fx-border-color: -c-boton; -fx-border-width: 2; }
+
+.combo-box .list-cell { -fx-padding: 4 8 4 8; -fx-text-fill: -c-texto; }
+.combo-box .arrow-button { -fx-background-color: transparent; -fx-padding: 0 8 0 4; }
+.combo-box .arrow { -fx-background-color: -c-gris; }
+.combo-box-popup .list-view {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 14, 0.1, 0, 5);
+}
+.combo-box-popup .list-cell { -fx-padding: 8 12 8 12; -fx-background-color: transparent; }
+.combo-box-popup .list-cell:hover { -fx-background-color: -c-claro; }
+.combo-box-popup .list-cell:filled:selected { -fx-background-color: #f7d7e0; -fx-text-fill: -c-texto; }
+
+.date-picker-popup {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 14, 0.1, 0, 5);
+}
+.date-picker-popup .day-cell:hover { -fx-background-color: -c-claro; }
+.date-picker-popup .day-cell:selected { -fx-background-color: -c-boton; -fx-text-fill: -c-blanco; }
+.date-picker-popup .month-year-pane { -fx-background-color: -c-gris; }
+.date-picker-popup .month-year-pane .label { -fx-text-fill: -c-blanco; -fx-font-weight: bold; }
+
+.check-box .box {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde-fuerte;
+    -fx-border-radius: 3;
+    -fx-background-radius: 3;
+}
+.check-box:selected .mark { -fx-background-color: -c-blanco; }
+.check-box:selected .box { -fx-background-color: -c-boton; -fx-border-color: -c-boton; }
+
+/* ---------- Scrollbars ---------- */
+.scroll-bar:vertical, .scroll-bar:horizontal { -fx-background-color: transparent; }
+.scroll-bar .track { -fx-background-color: transparent; }
+.scroll-bar .thumb {
+    -fx-background-color: #c3c9cf;
+    -fx-background-radius: 6;
+    -fx-background-insets: 2;
+}
+.scroll-bar .thumb:hover { -fx-background-color: #a8afb6; }
+.scroll-bar .increment-button, .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.scroll-bar .increment-arrow, .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* ---------- Tooltips ---------- */
+.tooltip {
+    -fx-background-color: -c-oscuro;
+    -fx-text-fill: -c-blanco;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4;
+    -fx-padding: 7 11 7 11;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 10, 0.1, 0, 3);
+}
+
+/* ---------- Cabecera y navegacion ---------- */
+.cabecera {
+    -fx-background-color: -c-blanco;
+    -fx-padding: 17 30 17 30;
+    -fx-min-height: 82;
+    -fx-border-color: -c-rojo transparent -c-borde transparent;
+    -fx-border-width: 4 0 1 0;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 12, 0, 0, 3);
+}
+.logo-cinemex { -fx-font-size: 31px; -fx-text-fill: -c-rojo; }
+.usuario-cabecera {
+    -fx-font-size: 12px;
+    -fx-text-fill: -c-gris;
+    -fx-background-color: -c-claro;
+    -fx-background-radius: 20;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 20;
+    -fx-padding: 6 14 6 14;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-background-color: -c-blanco;
+    -fx-padding: 0 30 0 30;
+    -fx-border-color: transparent transparent -c-borde transparent;
+    -fx-border-width: 0 0 1 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab {
+    -fx-background-color: -c-blanco;
+    -fx-background-insets: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 3 0;
+    -fx-padding: 13 20 12 20;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:hover { -fx-background-color: -c-claro; }
+.tab-pane > .tab-header-area > .headers-region > .tab:selected {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: transparent transparent -c-boton transparent;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab .tab-label {
+    -fx-text-fill: -c-secundario;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:selected .tab-label {
+    -fx-text-fill: -c-boton;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:focused {
+    -fx-background-insets: 0;
+}
+.tab-pane > .tab-header-area > .headers-region > .tab:focused .tab-label { -fx-underline: true; }
+.tab-pane > .tab-content-area { -fx-background-color: -c-blanco; }
+
+/* ---------- Titulos, textos y badges ---------- */
+.titulo-seccion {
+    -fx-font-size: 30px;
+    -fx-text-fill: -c-rojo;
+    -fx-border-color: -c-rojo;
+    -fx-border-width: 0 0 0 6;
+    -fx-padding: 2 0 2 12;
+}
+.subtitulo { -fx-font-size: 18px; -fx-text-fill: -c-gris; -fx-font-weight: bold; }
+.etiqueta-campo { -fx-font-weight: bold; -fx-text-fill: -c-gris; }
+.texto-ayuda { -fx-text-fill: -c-secundario; -fx-font-size: 13px; }
+.mensaje { -fx-text-fill: -c-secundario; }
+.mensaje-error { -fx-text-fill: -c-boton; }
+.paginacion { -fx-text-fill: -c-secundario; -fx-font-size: 12px; -fx-font-weight: bold; }
+.total-label { -fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: -c-boton; }
+
+/* Badge blanco sobre el poster, como el sitio real. */
+.badge, .badge.ribbon, .hero-badge {
+    -fx-background-color: -c-blanco;
+    -fx-text-fill: #000000;
+    -fx-font-size: 9px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 7 4 7;
+    -fx-background-radius: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.25), 6, 0.1, 0, 2);
+}
+.badge.fecha { -fx-background-color: -c-rojo; -fx-text-fill: -c-blanco; }
+
+/* ---------- Hero ---------- */
+.hero-panel {
+    -fx-background-color: -c-oscuro;
+    -fx-min-height: 360;
+    -fx-pref-height: 360;
+    -fx-border-color: transparent transparent -c-rojo transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.hero-velo {
+    -fx-background-color: linear-gradient(to right,
+        rgba(20,20,20,0.02) 0%, rgba(20,20,20,0.55) 52%, rgba(20,20,20,0.97) 100%);
+}
+.hero-info { -fx-padding: 0 54 0 0; }
+.hero-acciones { -fx-padding: 8 0 0 0; }
+.hero-titulo { -fx-font-size: 48px; -fx-text-fill: -c-rojo; -fx-wrap-text: true; }
+.hero-descripcion { -fx-text-fill: #e9ecef; -fx-wrap-text: true; -fx-font-size: 14px; }
+
+/* ---------- Tarjetas de pelicula ---------- */
+.tarjeta-pelicula {
+    -fx-background-color: transparent;
+    -fx-padding: 0 0 10 0;
+    -fx-cursor: hand;
+}
+.tarjeta-poster {
+    -fx-background-color: -c-gris;
+    -fx-background-radius: 6;
+    -fx-border-color: transparent;
+    -fx-border-radius: 6;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.16), 12, 0.05, 0, 4);
+}
+.tarjeta-pelicula:hover .tarjeta-poster {
+    -fx-border-color: -c-rojo;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.30), 22, 0.12, 0, 9);
+}
+.tarjeta-pelicula:hover { -fx-translate-y: -3; }
+.tarjeta-info { -fx-padding: 2 2 0 2; }
+.tarjeta-titulo {
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+    -fx-text-fill: -c-texto;
+}
+.tarjeta-meta { -fx-font-size: 11px; -fx-text-fill: -c-secundario; }
+.poster-sin-imagen {
+    -fx-background-color: -c-gris;
+    -fx-alignment: center;
+    -fx-text-fill: -c-blanco;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Tablas ---------- */
+.table-view {
+    -fx-background-color: -c-blanco;
+    -fx-background-radius: 6;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 6;
+    -fx-table-cell-border-color: transparent;
+    -fx-padding: 0;
+}
+.table-view .column-header-background {
+    -fx-background-color: -c-gris;
+    -fx-background-radius: 6 6 0 0;
+}
+.table-view .column-header, .table-view .column-header .label {
+    -fx-background-color: transparent;
+    -fx-text-fill: -c-blanco;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-padding: 9 6 9 6;
+}
+.table-view .filler { -fx-background-color: -c-gris; }
+.table-row-cell {
+    -fx-background-color: -c-blanco;
+    -fx-cell-size: 36;
+    -fx-border-color: transparent;
+}
+.table-row-cell:odd { -fx-background-color: #fbfbfc; }
+.table-row-cell:hover { -fx-background-color: #fff5f7; }
+.table-row-cell:selected { -fx-background-color: #f7d7e0; }
+.table-row-cell:selected .table-cell { -fx-text-fill: -c-texto; }
+.table-row-cell:empty { -fx-background-color: transparent; }
+.table-cell {
+    -fx-padding: 8 10 8 10;
+    -fx-text-fill: -c-texto;
+    -fx-font-size: 12.5px;
+    -fx-border-color: transparent;
+}
+.table-view .placeholder .label { -fx-text-fill: -c-secundario; -fx-font-size: 13px; }
+
+/* ---------- Barras, paneles y formularios ---------- */
+.panel {
+    -fx-background-color: -c-blanco;
+    -fx-padding: 18;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 18, 0, 0, 5);
+}
+.barra-estado {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8 30 8 30;
+    -fx-text-fill: -c-secundario;
+    -fx-font-size: 12px;
+}
+.barra-filtros {
+    -fx-background-color: -c-claro;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 8;
+    -fx-padding: 10 14 10 14;
+}
+.barra-acciones {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 12 30 12 30;
+}
+.contenedor-tabla { -fx-padding: 0 26 0 26; }
+.admin-seccion {
+    -fx-background-color: -c-blanco;
+    -fx-padding: 20;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.05), 16, 0, 0, 4);
+}
+.form-grid > .label { -fx-text-fill: -c-gris; -fx-font-weight: bold; }
+.form-grid .text-field, .form-grid .text-area, .form-grid .combo-box { -fx-pref-width: 420; }
+.form-grid .text-area { -fx-pref-height: 92; }
+.form-row .etiqueta-campo { -fx-min-width: 96; }
+.acerca-root { -fx-background-color: -c-claro; }
+.acerca-panel { -fx-padding: 32; }
+.acciones-formulario { -fx-padding: 8 0 0 0; }
+.sesion-cabecera { -fx-padding: 2 0 2 0; }
+.login-panel { -fx-padding: 28; }
+.sesion-panel { -fx-padding: 22; }
+.separator .line { -fx-border-color: -c-borde; -fx-border-width: 1 0 0 0; }
+
+/* ---------- Footer oscuro ---------- */
+.pie {
+    -fx-background-color: -c-gris;
+    -fx-padding: 16 30 16 30;
+    -fx-border-color: -c-rojo transparent transparent transparent;
+    -fx-border-width: 3 0 0 0;
+}
+.pie-texto { -fx-text-fill: -c-claro; -fx-font-size: 11px; }
+.pie-enlace { -fx-text-fill: -c-blanco; -fx-font-size: 11px; -fx-underline: true; -fx-cursor: hand; }
+
+/* ---------- Ficha de pelicula ---------- */
+.detalle-root { -fx-background-color: -c-blanco; }
+.detalle-cabecera {
+    -fx-background-color: linear-gradient(to right, #1b1b1b, #3d3d3d);
+    -fx-padding: 26 32 26 32;
+    -fx-border-color: transparent transparent -c-rojo transparent;
+    -fx-border-width: 0 0 4 0;
+}
+.detalle-poster-caja {
+    -fx-min-width: 140; -fx-pref-width: 140;
+    -fx-min-height: 210; -fx-pref-height: 210;
+    -fx-background-color: #2a2a2a;
+    -fx-background-radius: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.50), 18, 0.15, 0, 5);
+}
+.detalle-titulo { -fx-font-size: 34px; -fx-text-fill: -c-blanco; -fx-wrap-text: true; }
+.detalle-clasificacion {
+    -fx-background-color: -c-rojo;
+    -fx-text-fill: -c-blanco;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 9 4 9;
+    -fx-background-radius: 3;
+}
+.detalle-meta { -fx-text-fill: #e9ecef; -fx-font-size: 13px; -fx-wrap-text: true; }
+.detalle-cuerpo { -fx-background-color: -c-blanco; }
+.detalle-bloque {
+    -fx-background-color: -c-claro;
+    -fx-background-radius: 8;
+    -fx-border-color: -c-borde;
+    -fx-border-radius: 8;
+    -fx-padding: 18 20 18 20;
+}
+.detalle-seccion { -fx-font-size: 18px; -fx-text-fill: -c-rojo; }
+.detalle-sinopsis { -fx-text-fill: -c-gris; -fx-font-size: 14px; -fx-wrap-text: true; }
+.detalle-etiqueta { -fx-font-size: 10px; -fx-font-weight: bold; -fx-text-fill: -c-secundario; }
+.detalle-valor { -fx-font-size: 13px; -fx-text-fill: -c-texto; -fx-wrap-text: true; }
+.detalle-acciones {
+    -fx-background-color: -c-blanco;
+    -fx-border-color: -c-borde transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 14 32 14 32;
+}
+
+/* ---------- Mapa de asientos ---------- */
+.seat-grid { -fx-hgap: 4; -fx-vgap: 4; -fx-padding: 10; -fx-alignment: center; }
+.seat-grid > .label { -fx-text-fill: -c-secundario; -fx-font-size: 11px; -fx-font-weight: bold; }
+.asientos-funcion { -fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: -c-gris; }
+.asientos-detalle { -fx-text-fill: -c-secundario; -fx-font-size: 13px; }
+.asientos-total {
+    -fx-padding: 10 0 0 0;
+    -fx-border-color: -c-borde transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+.asiento {
+    -fx-font-size: 10px;
+    -fx-min-width: 36;
+    -fx-min-height: 32;
+    -fx-padding: 4;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+.asiento-libre {
+    -fx-background-color: -c-libre;
+    -fx-border-color: -c-libre-texto;
+    -fx-text-fill: -c-libre-texto;
+}
+.asiento-libre:hover { -fx-background-color: -c-libre-hover; }
+.asiento-reservado {
+    -fx-background-color: -c-reservado;
+    -fx-border-color: -c-libre-texto;
+    -fx-text-fill: -c-blanco;
+}
+.asiento-reservado:hover { -fx-background-color: -c-reservado-hover; }
+.asiento-ocupado, .asiento-ocupado:disabled {
+    -fx-background-color: -c-ocupado;
+    -fx-border-color: -c-gris;
+    -fx-border-style: dashed;
+    -fx-text-fill: -c-blanco;
+    -fx-opacity: 1;
+    -fx-cursor: default;
+}
+
+/* ---------- Dialogos y alertas ---------- */
+.dialog-pane {
+    -fx-background-color: -c-blanco;
+    -fx-padding: 0;
+}
+.dialog-pane > .header-panel {
+    -fx-background-color: -c-oscuro;
+    -fx-padding: 18 22 18 22;
+}
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: -c-blanco;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+.dialog-pane > .content.label {
+    -fx-text-fill: -c-texto;
+    -fx-font-size: 13px;
+}
+.dialog-pane .content { -fx-padding: 16 20 12 20; }
+.dialog-pane .button-bar { -fx-padding: 8 18 16 18; }
+.dialog-pane .button-bar .button { -fx-min-width: 96; }

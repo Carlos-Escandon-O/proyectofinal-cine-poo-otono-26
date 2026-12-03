@@ -1,0 +1,10 @@
+# Copia este archivo como config.properties y ajusta la configuracion local.
+# config.properties esta excluido por .gitignore: no subas tus credenciales.
+
+# API de Cinemex (catalogo de peliculas). No requiere token.
+cinemex.api.base=https://cinemex-api-bye8gdg4chbsa7e3.northcentralus-01.azurewebsites.net/api/peliculas
+
+# Base de datos MySQL externa: sustituye HOST por el servidor de tu BD.
+db.url=jdbc:mysql://HOST:3306/cinemex?useUnicode=true&characterEncoding=utf8&serverTimezone=America/Mexico_City
+db.user=cinemex
+db.password=AQUI_TU_PASSWORD
